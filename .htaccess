@@ -1,0 +1,36 @@
+# Aslam Tailoring & Suiting Center
+Options -MultiViews
+DirectoryIndex index.html index.php
+
+# Error pages
+ErrorDocument 401 /401.html
+ErrorDocument 403 /403.html
+ErrorDocument 404 /404.html
+ErrorDocument 500 /500.html
+ErrorDocument 503 /503.html
+
+<IfModule mod_rewrite.c>
+RewriteEngine On
+
+# Do not touch the staff software
+RewriteRule ^manage-ZX72r(?:/|$) - [L]
+
+# Never show "index" in the address
+RewriteCond %{THE_REQUEST} ^(?:GET|HEAD)\s
+RewriteCond %{THE_REQUEST} \s/+((?:[^?\s]*/)?)index(?:\.html)?[\s?]
+RewriteRule ^ /%1 [R=301,L,NE]
+
+# Never show .html in the address
+RewriteCond %{THE_REQUEST} ^(?:GET|HEAD)\s/+([^?\s]+)\.html[\s?]
+RewriteRule ^ /%1 [R=301,L,NE]
+
+# Remove the slash at the end of page names
+RewriteCond %{THE_REQUEST} ^(?:GET|HEAD)\s
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(.+)/$ /$1 [R=301,L]
+
+# Open the real file behind the clean address
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME}.html -f
+RewriteRule ^(.+)$ $1.html [L]
+</IfModule>
