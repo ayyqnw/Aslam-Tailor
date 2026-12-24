@@ -125,3 +125,14 @@ else document.addEventListener("DOMContentLoaded", start);
 if ("serviceWorker" in navigator) {
   addEventListener("load", () => navigator.serviceWorker.register("/sw.js").catch(() => {}));
 }
+
+/* GitHub Pages: hide "index" and ".html" in links and in the address bar */
+if (/(^|\.)aslamtailor\.com$|\.github\.io$/.test(location.hostname)) {
+  const clean = location.pathname.replace(/\/index(\.html)?$/, "/").replace(/\.html$/, "");
+  if (clean !== location.pathname) history.replaceState(null, "", clean + location.search + location.hash);
+  addEventListener("load", () => document.querySelectorAll("a[href]").forEach(a => {
+    const link = a.getAttribute("href");
+    if (/^[a-z]+:/i.test(link)) return;
+    a.setAttribute("href", link.replace(/(^|\/)index\.html/, "$1").replace(/\.html/, "") || "./");
+  }));
+}
