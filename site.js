@@ -17,28 +17,30 @@ menuToggle?.addEventListener("click", () => {
   navigation?.classList.toggle("is-open", !isExpanded);
 });
 
-/* minimal smooth wheel scroll on desktop mouse (native on touch and trackpads) */
+/* smooth wheel scrolling on desktop (touch screens keep native scrolling) */
 (() => {
-  if (!matchMedia("(pointer: fine)").matches || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  if (!matchMedia("(pointer: fine)").matches) return;
+  document.documentElement.style.scrollBehavior = "auto";
   let target = window.scrollY;
   let current = window.scrollY;
   let running = false;
 
   const tick = () => {
     const diff = target - current;
-    if (Math.abs(diff) < 0.6) {
+    if (Math.abs(diff) < 0.4) {
+      current = target;
       window.scrollTo(0, target);
       running = false;
       return;
     }
-    current += diff * 0.16;
+    current += diff * 0.095;
     window.scrollTo(0, current);
     requestAnimationFrame(tick);
   };
 
   addEventListener("wheel", (e) => {
     if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.shiftKey) return;
-    if (Math.abs(e.deltaY) < 40 || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+    if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
     let el = e.target;
     while (el && el !== document.body && el !== document.documentElement) {
       const ov = getComputedStyle(el).overflowY;
@@ -46,12 +48,13 @@ menuToggle?.addEventListener("click", () => {
       el = el.parentElement;
     }
     e.preventDefault();
+    const dy = e.deltaMode === 1 ? e.deltaY * 32 : e.deltaMode === 2 ? e.deltaY * innerHeight : e.deltaY;
     if (!running) {
       current = window.scrollY;
       target = window.scrollY;
     }
     const max = Math.max(0, document.documentElement.scrollHeight - innerHeight);
-    target = Math.max(0, Math.min(max, target + e.deltaY * 0.92));
+    target = Math.max(0, Math.min(max, target + dy * 1.1));
     if (!running) {
       running = true;
       requestAnimationFrame(tick);
