@@ -1,4 +1,4 @@
-/* ===== SHOP DETAILS: edit only this part ===== */
+/* shop config */
 const SHOP = {
   brand: "ASLAM",
   brandSub: "TAILORING & SUITING",
@@ -13,7 +13,7 @@ const SHOP = {
   tiktok: "https://www.tiktok.com/@aslamtailor1",
   staffLogin: "https://aslamtailor.gt.tc/manage-ZX72r/login.php"
 };
-/* ===== Design code below ===== */
+/* rendering and helpers */
 const intl = n => "92" + n.replace(/\D/g, "").replace(/^0/, "");
 const start = () => {
 const WA = "https://wa.me/" + intl(SHOP.whatsapp);
@@ -44,9 +44,11 @@ css.textContent = `
 .hero-image:not(.sk){animation:none!important}
 .hero-image{opacity:0!important;transition:opacity 1.8s ease-in-out!important}
 .hero-image.on{opacity:1!important}
-img.sk,.sk-bg{background:linear-gradient(100deg,#e7e5df 30%,#f6f5f1 50%,#e7e5df 70%) 0 0/200% 100%!important;animation:sk 1.3s linear infinite}
+img.sk,.sk-bg{background:linear-gradient(100deg,#e7e5df 30%,#f4f2ec 50%,#e7e5df 70%) 0 0/200% 100%!important;animation:sk 1.25s linear infinite}
 img.sk{object-position:-99999px 0!important}
+img.sk-ready{animation:skReveal .42s cubic-bezier(.22,1,.36,1)}
 @keyframes sk{to{background-position:-200% 0}}
+@keyframes skReveal{from{opacity:.15}to{opacity:1}}
 .contact-layout{grid-template-columns:1fr}
 .contact-details{display:grid;grid-template-columns:1fr 1fr;column-gap:60px;align-content:start}
 .contact-details>.intro-label,.contact-details>h2,.contact-details>p{grid-column:1/-1}
@@ -63,7 +65,7 @@ float.setAttribute("aria-label", "Message on WhatsApp");
 float.innerHTML = icon("whatsapp");
 document.body.appendChild(float);
 
-/* Home slideshow: shows whichever photo is loaded, then fades every 5 seconds */
+/* hero slideshow */
 const slides = [...document.querySelectorAll(".hero-image")];
 if (slides.length) {
   let now = 0, since = Date.now();
@@ -92,7 +94,7 @@ if (footer) footer.innerHTML = `<div class="footer-main">
 <div class="social-links" aria-label="Social media">${Object.keys(LINKS).map(n => `<a class="s-${n}" href="${LINKS[n]}" target="_blank" rel="noopener noreferrer" aria-label="${NAMES[n]}">${icon(n)}</a>`).join("")}</div></div></div>
 <div class="footer-bottom"><span>© ${new Date().getFullYear()} ${SHOP.name}</span><span class="footer-right">Made with care in Daska, Pakistan<a class="staff-link" href="${SHOP.staffLogin}" aria-label="Staff login"><svg viewBox="0 0 24 24"><path d="M4.5 19.5 16.3 7.7M18.6 7.4c2.3 2 .7 4.3-1.2 5.3s-1.7 3.1.5 4.3"/></svg></a></span></div>`;
 
-/* Skeleton stays until the whole picture is downloaded */
+/* image skeleton loader */
 const load = (src, done, tries = 0) => {
   const i = new Image();
   i.onload = () => (i.decode ? i.decode() : Promise.resolve()).then(() => done(i.src), () => done(i.src));
@@ -104,12 +106,15 @@ document.querySelectorAll("img").forEach(img => {
   img.loading = "eager";
   img.classList.add("sk");
   load(img.src, url => {
-    const show = () => img.classList.remove("sk");
+    const show = () => {
+      img.classList.remove("sk");
+      img.classList.add("sk-ready");
+    };
     if (img.src !== url) img.src = url;
     img.decode ? img.decode().then(show, show) : show();
   });
 });
-document.querySelectorAll('[class*="-hero-image"]').forEach(el => {
+document.querySelectorAll('[class*="-hero-image"], [class*="-pair"] > div, .gallery-card, .story-image-band').forEach(el => {
   const m = getComputedStyle(el).backgroundImage.match(/url\("(.+?)"\)/);
   if (!m) return;
   el.classList.add("sk-bg");
@@ -117,16 +122,13 @@ document.querySelectorAll('[class*="-hero-image"]').forEach(el => {
 });
 };
 
-/* Run after the page is ready */
 if (document.readyState === "complete") start();
 else document.addEventListener("DOMContentLoaded", start);
 
-/* Picture cache (see sw.js) */
 if ("serviceWorker" in navigator) {
   addEventListener("load", () => navigator.serviceWorker.register("/sw.js").catch(() => {}));
 }
 
-/* GitHub Pages: hide "index" and ".html" in links and in the address bar */
 if (/(^|\.)aslamtailor\.com$|\.github\.io$/.test(location.hostname)) {
   const clean = location.pathname.replace(/\/index(\.html)?$/, "/").replace(/\.html$/, "");
   if (clean !== location.pathname) history.replaceState(null, "", clean + location.search + location.hash);
