@@ -1,4 +1,4 @@
-/* Saves pictures in the browser so they open fast next time. Pages, CSS and scripts are not saved. */
+/* cache image requests for repeat visits */
 const CACHE = "aslam-images-v1";
 
 self.addEventListener("install", () => self.skipWaiting());
@@ -16,7 +16,7 @@ self.addEventListener("fetch", event => {
     if (res.status !== 200) return res;
     return cache.put(event.request, res.clone()).catch(() => {}).then(() => res);
   }));
-  /* Show the saved copy at once and update it in the background */
+  /* serve cached image and refresh quietly */
   event.respondWith(cacheReady.then(cache => cache.match(event.request)).then(hit => hit || network));
   event.waitUntil(network.catch(() => {}));
 });
