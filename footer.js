@@ -92,7 +92,7 @@ if (footer) footer.innerHTML = `<div class="footer-main">
 <p>${SHOP.tagline}</p>
 <div class="footer-links">${SHOP.phones.map(p => `<a href="tel:+${intl(p)}">${p}</a>`).join("")}<a href="mailto:${SHOP.email}">Email the shop</a><a href="contact.html">${SHOP.address}</a>
 <div class="social-links" aria-label="Social media">${Object.keys(LINKS).map(n => `<a class="s-${n}" href="${LINKS[n]}" target="_blank" rel="noopener noreferrer" aria-label="${NAMES[n]}">${icon(n)}</a>`).join("")}</div></div></div>
-<div class="footer-bottom"><span>© ${new Date().getFullYear()} ${SHOP.name}</span><span class="footer-right">Made with care in Daska, Pakistan<a class="staff-link" href="${SHOP.staffLogin}" aria-label="Staff login"><svg viewBox="0 0 24 24"><path d="M4.5 19.5 16.3 7.7M18.6 7.4c2.3 2 .7 4.3-1.2 5.3s-1.7 3.1.5 4.3"/></svg></a></span></div>`;
+<div class="footer-bottom"><span>© ${Math.max(2027, new Date().getFullYear())} ${SHOP.name}</span><span class="footer-right">Made with care in Daska, Pakistan<a class="staff-link" href="${SHOP.staffLogin}" aria-label="Staff login"><svg viewBox="0 0 24 24"><path d="M4.5 19.5 16.3 7.7M18.6 7.4c2.3 2 .7 4.3-1.2 5.3s-1.7 3.1.5 4.3"/></svg></a></span></div>`;
 
 /* image skeleton loader */
 const load = (src, done, tries = 0) => {

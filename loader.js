@@ -42,6 +42,12 @@
   const pageLabel = (href) => {
     const clean = href.split(/[?#]/)[0].split("/").pop().toLowerCase().replace(/\.html$/, "");
     if (!clean || clean === "index") return "Going home...";
+    if (clean === "products") return "Opening products...";
+    if (clean === "zainjee") return "Opening Zainjee...";
+    if (clean === "admani-man") return "Opening Admani Man...";
+    if (clean === "grace") return "Opening Grace...";
+    if (clean === "super-dynasty") return "Opening Super Dynasty...";
+    if (clean === "ib") return "Opening I.B...";
     if (clean === "services") return "Opening services & rates...";
     if (clean === "gallery") return "Opening gallery...";
     if (clean === "about") return "Opening our story...";
