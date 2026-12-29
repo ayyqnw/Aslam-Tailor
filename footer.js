@@ -11,7 +11,7 @@ const SHOP = {
   instagram: "https://www.instagram.com/rananadeem918",
   facebook: "https://www.facebook.com/share/1CAvG85SxE/",
   tiktok: "https://www.tiktok.com/@aslamtailor1",
-  staffLogin: "https://aslamtailor.gt.tc/manage-ZX72r/login.php"
+  staffLogin: "https://staff.aslamtailor.com/login.php"
 };
 /* rendering and helpers */
 const intl = n => "92" + n.replace(/\D/g, "").replace(/^0/, "");
